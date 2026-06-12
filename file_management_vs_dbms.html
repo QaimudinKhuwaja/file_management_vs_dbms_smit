@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>File Management vs DBMS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f1a; color: #e2e8f0; padding: 30px 20px; }
+
+    .page { max-width: 800px; margin: 0 auto; }
+
+    .cover {
+      text-align: center;
+      padding: 50px 20px;
+      background: #1a1a2e;
+      border: 1px solid #2d2d5e;
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+    .cover h1 { color: #a78bfa; font-size: 2rem; margin-bottom: 12px; }
+    .cover p { color: #94a3b8; font-size: 15px; margin-bottom: 6px; }
+    .cover .badge-course {
+      display: inline-block; margin-top: 16px;
+      background: #4c1d95; color: #e9d5ff;
+      padding: 6px 20px; border-radius: 20px; font-size: 13px;
+    }
+
+    .section {
+      background: #1a1a2e;
+      border: 1px solid #2d2d5e;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      color: #a78bfa;
+      font-size: 1.1rem;
+      border-left: 4px solid #a78bfa;
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+
+    .section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .section ul li {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.85;
+      margin-bottom: 6px;
+    }
+
+    .section ul li strong { color: #a78bfa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th {
+      background: #4c1d95;
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #2d2d5e;
+      color: #cbd5e1;
+      vertical-align: top;
+    }
+    tr:hover td { background: #1e1b4b; }
+
+    .point-box {
+      background: #0d0d1f;
+      border-left: 3px solid #a78bfa;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .point-box h4 { color: #a78bfa; margin-bottom: 6px; font-size: 14px; }
+    .point-box p { margin: 0; font-size: 14px; }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .pros { background: #052e16; border-radius: 10px; padding: 16px; }
+    .cons { background: #450a0a; border-radius: 10px; padding: 16px; }
+    .pros h4 { color: #4ade80; margin-bottom: 10px; }
+    .cons h4 { color: #f87171; margin-bottom: 10px; }
+    .pros li, .cons li { font-size: 13.5px; margin-bottom: 6px; }
+    .pros li { color: #bbf7d0; }
+    .cons li { color: #fecaca; }
+
+    .conclusion {
+      background: linear-gradient(135deg, #1e1b4b, #2d1b69);
+      border: 1px solid #4c1d95;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .conclusion h2 { color: #a78bfa; margin-bottom: 14px; }
+    .conclusion p { color: #cbd5e1; font-size: 15px; line-height: 1.8; }
+
+    @media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <h1>File Management vs DBMS</h1>
+    <p>Theory Assignment</p>
+    <p>Due Date: June 12, 2026</p>
+    <span class="badge-course">Web & App Development – Full Stack Course</span>
+  </div>
+
+  <!-- Q1: What is File Management -->
+  <div class="section">
+    <h2>1. What is File Management System?</h2>
+    <p>
+      A <strong>File Management System</strong> (also called File System) is a traditional method of storing and managing data using simple files on a computer. Each application stores its own data in separate files, and the programs are responsible for managing those files manually.
+    </p>
+    <p>
+      In a file management system, data is stored in flat files like <strong>.txt, .csv, or .dat</strong> files. There is no central system to manage or control the data. Each department or application maintains its own separate files.
+    </p>
+    <p><strong>Real-life example:</strong> A school keeping student records in separate Excel or text files for each class — one file for Class 9, another for Class 10, and so on.</p>
+  </div>
+
+  <!-- Q2: What is DBMS -->
+  <div class="section">
+    <h2>2. What is DBMS (Database Management System)?</h2>
+    <p>
+      A <strong>DBMS (Database Management System)</strong> is software that is used to store, manage, retrieve, and secure data in an organized and structured way. It acts as a middle layer between the user and the database.
+    </p>
+    <p>
+      DBMS allows multiple users to access the same data at the same time without conflict. It uses tables, relationships, and queries to handle large amounts of data efficiently.
+    </p>
+    <p><strong>Examples of DBMS:</strong> MySQL, Oracle, Microsoft SQL Server, PostgreSQL, MongoDB.</p>
+    <p><strong>Real-life example:</strong> A bank uses a DBMS to manage millions of customer accounts, transactions, and loan records — all from one central database.</p>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="section">
+    <h2>3. Difference Between File Management System and DBMS</h2>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>File Management System</th>
+        <th>DBMS</th>
+      </tr>
+      <tr>
+        <td><strong>Data Storage</strong></td>
+        <td>Data stored in separate flat files</td>
+        <td>Data stored in organized tables</td>
+      </tr>
+      <tr>
+        <td><strong>Data Redundancy</strong></td>
+        <td>High — same data repeated in many files</td>
+        <td>Low — data stored once, shared everywhere</td>
+      </tr>
+      <tr>
+        <td><strong>Data Inconsistency</strong></td>
+        <td>Very common — different files may have different values</td>
+        <td>Rare — central system keeps data consistent</td>
+      </tr>
+      <tr>
+        <td><strong>Data Security</strong></td>
+        <td>Poor — no proper access control</td>
+        <td>Strong — user roles and permissions</td>
+      </tr>
+      <tr>
+        <td><strong>Data Sharing</strong></td>
+        <td>Difficult — each program has its own files</td>
+        <td>Easy — multiple users access same database</td>
+      </tr>
+      <tr>
+        <td><strong>Data Recovery</strong></td>
+        <td>No automatic backup or recovery</td>
+        <td>Built-in backup and recovery system</td>
+      </tr>
+      <tr>
+        <td><strong>Query Language</strong></td>
+        <td>No standard query language</td>
+        <td>Uses SQL for easy data retrieval</td>
+      </tr>
+      <tr>
+        <td><strong>Cost</strong></td>
+        <td>Low cost, simple setup</td>
+        <td>Higher cost, complex setup</td>
+      </tr>
+      <tr>
+        <td><strong>Speed</strong></td>
+        <td>Slow for large data</td>
+        <td>Fast even for millions of records</td>
+      </tr>
+      <tr>
+        <td><strong>Example</strong></td>
+        <td>Excel files, text files</td>
+        <td>MySQL, Oracle, MongoDB</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Problems of File System -->
+  <div class="section">
+    <h2>4. Problems of File Management System</h2>
+    <div class="point-box">
+      <h4>1. Data Redundancy</h4>
+      <p>Same data is stored in multiple files, wasting storage space. Example: a student's name saved in both the fee file and the result file separately.</p>
+    </div>
+    <div class="point-box">
+      <h4>2. Data Inconsistency</h4>
+      <p>When data is updated in one file but not in others, different files show different values for the same record.</p>
+    </div>
+    <div class="point-box">
+      <h4>3. Difficulty in Accessing Data</h4>
+      <p>There is no query language. To find any record, you must manually search through the entire file.</p>
+    </div>
+    <div class="point-box">
+      <h4>4. No Data Security</h4>
+      <p>Anyone with access to the computer can read or modify the files. There are no user permissions or access controls.</p>
+    </div>
+    <div class="point-box">
+      <h4>5. No Concurrent Access</h4>
+      <p>Multiple users cannot work on the same file at the same time. This causes errors and data loss.</p>
+    </div>
+    <div class="point-box">
+      <h4>6. No Backup or Recovery</h4>
+      <p>If a file gets corrupted or deleted, there is no automatic way to recover the lost data.</p>
+    </div>
+  </div>
+
+  <!-- Advantages of DBMS -->
+  <div class="section">
+    <h2>5. Advantages and Disadvantages of DBMS</h2>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✅ Advantages of DBMS</h4>
+        <ul>
+          <li>Reduces data redundancy</li>
+          <li>Ensures data consistency</li>
+          <li>Strong data security with user roles</li>
+          <li>Multiple users can access at same time</li>
+          <li>Easy data retrieval using SQL</li>
+          <li>Automatic backup and recovery</li>
+          <li>Handles large amounts of data efficiently</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>❌ Disadvantages of DBMS</h4>
+        <ul>
+          <li>High setup and licensing cost</li>
+          <li>Requires trained database administrators</li>
+          <li>Complex to install and configure</li>
+          <li>Hardware requirements are high</li>
+          <li>If DBMS crashes, all data may be at risk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real World Examples -->
+  <div class="section">
+    <h2>6. Real-World Examples</h2>
+    <table>
+      <tr>
+        <th>Place</th>
+        <th>File System Used For</th>
+        <th>DBMS Used For</th>
+      </tr>
+      <tr>
+        <td><strong>School</strong></td>
+        <td>Storing attendance in Excel files</td>
+        <td>Managing all student records, results, fees</td>
+      </tr>
+      <tr>
+        <td><strong>Bank</strong></td>
+        <td>Old paper-based account files</td>
+        <td>Managing accounts, loans, transactions</td>
+      </tr>
+      <tr>
+        <td><strong>Hospital</strong></td>
+        <td>Patient forms stored as paper files</td>
+        <td>Digital patient records, prescriptions, appointments</td>
+      </tr>
+      <tr>
+        <td><strong>E-commerce</strong></td>
+        <td>Simple product list in text file</td>
+        <td>Products, orders, users, payments in database</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="conclusion">
+    <h2>Conclusion</h2>
+    <p>
+      File Management Systems were useful in the early days of computing, but they have many serious problems like data redundancy, inconsistency, and poor security.
+      DBMS solves all these problems by providing a centralized, secure, and efficient way to store and manage data.
+      In today's world, every modern application — from banking to e-commerce to hospitals — uses a DBMS because it is faster, safer, and more reliable than file systems.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
